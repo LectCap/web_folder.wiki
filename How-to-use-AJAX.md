@@ -17,7 +17,7 @@ The code below shows the beginning of the HTML`<form>` that the document is base
 ```
 
 ###JavaScript
-The JavaScript code is a straight copy paste from `register.js` as of this writing. Please note that the code needs to be included in the head of the corresponding HTML document, in our case `index.php`. This is how the JavaScript file is included in HTML:
+The JavaScript code is a straight copy paste from `/js/register.js` as of this writing. Please note that the code needs to be included in the head of the corresponding HTML document, in our case `index.php`. This is how the JavaScript file is included in HTML:
 ```html
     <head>
         <title>My first PHP Website</title>
@@ -28,7 +28,7 @@ The JavaScript code is a straight copy paste from `register.js` as of this writi
 		<link rel="stylesheet" type="text/css" href="/css/master.css">
     </head>
 ```
-Next up is the `register.js` file. The whole file is shown below but we will go through it bit by bit:
+Next up is the `/js/register.js` file. The whole file is shown below but we will go through it bit by bit:
 ```javascript
 $(document).ready(function(){
   $('#register-form').submit(function(e){
@@ -80,7 +80,7 @@ $(document).ready(function(){
   });
 })
 ```
-The first part of `register.js` looks like this:
+The first part of `/js/register.js` looks like this:
 ```javascript
 $(document).ready(function(){
   $('#register-form').submit(function(e){
@@ -126,18 +126,18 @@ The AJAX code is used in JavaScript and is found in `/js/register.js` which we h
 ```
 `$.ajax({` is the jQuery function to call AJAX. Everyting to do with AJAX is done within this function.
 
-`url: '/php/register.php'` indicates which PHP file is responsible for handling the AJAX request. In our case, `register.php` has this responsibility. The PHP code will be explained in the next section.
+`url: '/php/register.php'` indicates which PHP file is responsible for handling the AJAX request. In our case, `/php/register.php` has this responsibility. The PHP code will be explained in the next section.
 
 `type: 'POST'` indicates that the client is sending an HTTP POST request to the server. POST is used when we want some degree of confidentiality in the data. A POST can be compared to a GET. When a GET is performed, this is shown in the URL bar, making the webpage able to be bookmarked e.g. However this is not something we really want when entering name, email, and especially passwords. Thus, the POST is used. If you are unsure on using GET or POST, choose POST.
 
-`contentType: "application/json; charset=utf-8"` indicates that the data which will be sent to `register.php` is encoded in the [JSON](https://github.com/LectCap/web_folder/wiki/JSON) format as well as using the UTF-8 charset. The [JSON](https://github.com/LectCap/web_folder/wiki/JSON) format is the key here.
+`contentType: "application/json; charset=utf-8"` indicates that the data which will be sent to `/php/register.php` is encoded in the [JSON](https://github.com/LectCap/web_folder/wiki/JSON) format as well as using the UTF-8 charset. The [JSON](https://github.com/LectCap/web_folder/wiki/JSON) format is the important part here.
 
-`dataType: "json"` indicates that we expect `register.php` to return data in the JSON format. Similar to the above paragraph but in the other direction.
+`dataType: "json"` indicates that we expect `/php/register.php` to return data in the JSON format. Similar to the above paragraph but in the other direction.
 
 ```javascript
 data: JSON.stringify({'username_reg' : username, 'password_reg' : pwd, 'password_confirm' : pwd2, 'firstname' : firstname, 'lastname' : lastname, 'school' : school, 'programme' : programme, 'email' : email})
 ```
-This piece of code signifies the data to send to `register.php`. `JSON.stringify` is used to properly encode the data in the JSON format. The values after this part are the variables to transmit, denoted in the JSON `key : value` notation. Please consult the [JSON](https://github.com/LectCap/web_folder/wiki/JSON) part of this wiki for a quick rundown. The interesting part for us is `'firstname' : firstname`. The left value is the key, denoting what name `register.php` will access this JSON pair by. The right part is the value i.e. the name itself. This corresponds to the `var firstname` we assigned in the beginning of the JavaScript file. In this example, the `key : value` pair have the same names but this doesn't have to be case, as seen in the `'username_reg' : username` example.
+This piece of code signifies the data to send to `/php/register.php`. `JSON.stringify` is used to properly encode the data in the JSON format. The values after this part are the variables to transmit, denoted in the JSON `key : value` notation. Please consult the [JSON](https://github.com/LectCap/web_folder/wiki/JSON) part of this wiki for a quick rundown. The interesting part for us is `'firstname' : firstname`. The left value is the key, denoting what name `/php/register.php` will access this JSON pair by. The right part is the value i.e. the name itself. This corresponds to the `var firstname` we assigned in the beginning of the JavaScript file. In this example, the `key : value` pair have the same names but this doesn't have to be case, as seen in the `'username_reg' : username` example.
 
 `success: function(data) {` is a function which is triggered if the AJAX request was successful, i.e. if it didn't trigger any errors. `function(data)` is using the `data` parameter which holds the JSON data returned by `register.php`.
 
@@ -229,11 +229,11 @@ Now let's look at the variables:
 ```
 `header('Content-Type: application/json; charset=UTF-8');` denotes that we are handling JSON data with the UTF-8 charset. This should be familiar by now.
 
-`$json = file_get_contents('php://input');` is used to access the variables which we POSTed in the `register.js` AJAX call. Usually POST variables are accessed with `$_POST` but for some reason this doesn't work with my implementation so this solution is used instead. All variables POSTed are put as raw data in the `$json` variable.
+`$json = file_get_contents('php://input');` is used to access the variables which we POSTed in the `/js/register.js` AJAX call. Usually POST variables are accessed with `$_POST` but for some reason this doesn't work with my implementation so this solution is used instead. All variables POSTed are put as raw data in the `$json` variable.
 
-`$values = json_decode($json, true);` is used to decode the raw data into JSON readable data. All the data POSTed by `register.js` is now accessed by the generic `$values['key']` where `'key'` corresponds to the JSON key entered in `register.js`.
+`$values = json_decode($json, true);` is used to decode the raw data into JSON readable data. All the data POSTed by `/js/register.js` is now accessed by the generic `$values['key']` where `'key'` corresponds to the JSON key entered in `/js/register.js`.
 
-`$firstname = db_quote($values['firstname']);` will be used to explain all variable assignments. `$firstname` is the name of the newly created variable in PHP (obviously). `$values['firstname']` is used to access the JSON data with the `'firstname'` key. In this example, it is the `firstname` variable in ´register.js´. The `db_quote` function is found in `/php/db.php` and is used to prevent SQL injections. The end result is that the variable is quoted so that if the original value in JavaScript was `firstname === sven` the value in PHP will be `$firstname === 'sven'`. Read up on SQL injections if you want to know why.
+`$firstname = db_quote($values['firstname']);` will be used to explain all variable assignments. `$firstname` is the name of the newly created variable in PHP (obviously). `$values['firstname']` is used to access the JSON data with the `'firstname'` key. In this example, it is the `firstname` variable in `/js/register.js`. The `db_quote` function is found in `/php/db.php` and is used to prevent SQL injections. The end result is that the variable is quoted so that if the original value in JavaScript was `firstname === sven` the value in PHP will be `$firstname === 'sven'`. Read up on SQL injections if you want to know why.
 
 The next piece of code concerns error controls:
 ```php
@@ -280,7 +280,7 @@ Finally, we have the end of the code:
 ```php
 $result = db_query("INSERT INTO 'users' ('username','password','firstname','lastname','school','programme','email') VALUES ($username,'$password', $firstname, $lastname, $school, $programme, $email)");
 ```
-I will shorten it down to `$result = db_query("INSERT INTO 'users' ('password','firstname') VALUES ('$password', $firstname)");` for explanation purposes. `db_query` is a function in `/php/db.php` which queries the database. The parameter is SQL code but I will note some things here. Variable names like `'users'` don't need to be quoted. There might as well have been written `INSERT INTO users [..]`. Our PHP variables are not quoted since the `db_quote` function already did this for us. The one exception is `'$password` which I explained in the previous paragraph. The `$password` is hashed and salted, which removed the quotes, thus it needs to be quoted (since variable values need to be quoted in SQL).
+I will shorten it down to `$result = db_query("INSERT INTO 'users' ('password','firstname') VALUES ('$password', $firstname)");` for explanation purposes. `db_query` is a function in `/php/db.php` which queries the database. The parameter is SQL code but I will note some things here. Variable names like `'users'` don't need to be quoted. There might as well have been written `INSERT INTO users [..]`. Our PHP variables are not quoted since the `db_quote` function already did this for us. The one exception is `'$password'` which I explained in the previous paragraph. The `$password` is hashed and salted, which removed the quotes, thus it needs to be quoted (since variable values need to be quoted in SQL).
 
 I will skip ahead to the last `else` now:
 ```php
