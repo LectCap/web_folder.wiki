@@ -20,7 +20,7 @@ Next up is this error:
 <img src="http://imgur.com/PLW8Ov4.png" width=70% height=70%>
 
 This indicates that the AJAX `success` wasn't achieved, instead the `error` was called. Some things to think about here:
-- Did you set header to JSON in PHP like this:
+- Did you set header to JSON in PHP properly? This needs to be in the PHP file, preferably immediately in after the function begins:
 ```php
 header('Content-Type: application/json; charset=UTF-8');
 ```
