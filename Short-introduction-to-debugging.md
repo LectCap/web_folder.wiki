@@ -17,6 +17,7 @@ $('#addVid-form').submit(function(e){
 ```
 
 Next up is this error:
+
 </br><img src="http://imgur.com/PLW8Ov4.png" width=70% height=70%>
 
 This indicates that the AJAX `success` wasn't achieved, instead the `error` was called. Some things to think about here:
