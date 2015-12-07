@@ -15,3 +15,19 @@ The HTML form is `<form id="addVid-form" class="vid active">` thus the javascrip
 ```javascript
 $('#addVid-form').submit(function(e){
 ```
+
+Next up is this error:
+<img src="http://imgur.com/PLW8Ov4.png" width=70% height=70%>
+
+This indicates that the AJAX `success` wasn't achieved, instead the `error` was called. Some things to think about here:
+- Did you set header to JSON in PHP like this:
+```php
+header('Content-Type: application/json; charset=UTF-8');
+```
+- Did you return any data? Not returning data will cause this error.
+- Did you properly return the data? Data should be returned in this format:
+```php
+$return = array('code' => -5);
+echo json_encode($return);
+```
+
