@@ -30,4 +30,13 @@ header('Content-Type: application/json; charset=UTF-8');
 $return = array('code' => -5);
 echo json_encode($return);
 ```
+Finally I will show how to find a PHP error:
+<img src="http://imgur.com/GASh5lm.png" width=70% height=70%>
+The PHP error is not as clear to find as a JavaScript error. You need to open the POST in Firebug by pressing the small `+` to the left of POST in the console. Make sure the `Response` tab is open. You should see HTML code if the PHP code has failed. This is an xDebug error. In order to view it properly follow these steps:
+- Create a file named `error.html` or something similar.
+- Copy paste the output from the Firebug `Response` tab to the newly created HTML file.
+- Save the file and just open it in your browser.
 
+This should result in a properly shown xDebug error like this:
+<img src="http://imgur.com/KYdshsB.png" width=70% height=70%>
+This makes it easy to find the PHP error (in my case I just entered some gibberish in the PHP file).
